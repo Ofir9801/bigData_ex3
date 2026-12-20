@@ -1,30 +1,8 @@
 # Spark SQL – Simpsons Dataset – Answers
+# I was not sure if to make an Answers md as well so I put it here as well to make sure.
 
 Environment: PySpark (pip) on Windows, JDK 21, Python 3.13, Jupyter Notebook.
 Full code and outputs: `simpsons_sparksql.ipynb`.
-
-## Tables used
-
-```python
-df_lines = (spark.read.format("csv").option("header", "true")
-            .load("C:/pyspark/simpsons/simpsons_script_lines.csv"))
-df_lines.createOrReplaceTempView("lines_table")
-
-df_locations = (spark.read.format("csv").option("header", "true")
-                .load("C:/pyspark/simpsons/simpsons_locations.csv"))
-df_locations.createOrReplaceTempView("locations_table")
-
-df_episodes = (spark.read.format("csv").option("header", "true")
-               .load("C:/pyspark/simpsons/simpsons_episodes.csv"))
-df_episodes.createOrReplaceTempView("episodes_table")
-
-df_characters = (spark.read.format("csv").option("header", "true")
-                 .load("C:/pyspark/simpsons/simpsons_characters.csv"))
-df_characters.createOrReplaceTempView("characters_table")
-```
-
-Note: all columns are loaded as `string`, so numeric columns are converted with `try_cast` wherever they are sorted, averaged or summed.
-
 ---
 
 ## Q1 – First 50 locations containing "Springfield" (case-insensitive)
@@ -96,7 +74,6 @@ spark.sql("""
 only showing top 50 rows
 ```
 
-Notes: `lower()` makes the match case-insensitive (upper-case names such as `SPRINGFIELD DOWNS` are included). "First" is defined by ordering on the location id.
 
 ---
 
@@ -144,7 +121,6 @@ spark.sql("""
 +---------------------+-------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
 ```
 
-Notes: the JOIN to `locations_table` filters on the canonical location name, and the case-insensitive `LIKE` matched two locations (`JERUSALEM ROYAL PALACE` and `Jerusalem`). Only spoken lines are counted as quotes (`speaking_line = 'true'`), which excludes stage directions.
 
 ---
 
@@ -191,7 +167,6 @@ spark.sql("""
 +-------------------------------+-----------+
 ```
 
-Notes: grouping by location id (not by the raw location text) ensures each location is counted once. Only spoken lines are counted, as the question asks for "lines spoken". The dataset lists some rooms of the Simpson house (Living Room, Kitchen) as separate locations from `Simpson Home`.
 
 ---
 
@@ -244,7 +219,6 @@ spark.sql("""
 +------+--------+----------+
 ```
 
-Notes: `season` and `imdb_rating` are strings in the CSV, so both are cast before grouping and averaging. Season 5 has the highest average (8.34), and seasons 2–8 take the top seven places. Season 28 has only 4 episodes because the dataset was collected mid-season, so its average is less reliable.
 
 ---
 
@@ -294,5 +268,3 @@ spark.sql("""
 |Sideshow Bob|17      |
 +------------+--------+
 ```
-
-Notes: five characters contain "Sideshow Bob" in their name, so an exact match is used to exclude his parents, his brain and his ghost. `count(DISTINCT episode_id)` counts episodes, not dialogue lines. The result covers only episodes where he has a spoken line, not silent appearances.
