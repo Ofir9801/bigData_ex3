@@ -1,5 +1,5 @@
 # Spark SQL – Simpsons Dataset – Answers
-# I was not sure if to make an Answers md as well so I put it here as well to make sure.
+ I was not sure if to make an Answers md as well so I put it here as well to make sure.
 
 Environment: PySpark (pip) on Windows, JDK 21, Python 3.13, Jupyter Notebook.
 Full code and outputs: `simpsons_sparksql.ipynb`.
